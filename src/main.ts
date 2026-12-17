@@ -86,35 +86,23 @@ app.innerHTML = `
   </main>
 `;
 
-const canvas = document.querySelector<HTMLCanvasElement>("#fieldCanvas");
-const presetSelect = document.querySelector<HTMLSelectElement>("#preset");
-const densityInput = document.querySelector<HTMLInputElement>("#density");
-const speedInput = document.querySelector<HTMLInputElement>("#speed");
-const particleInput = document.querySelector<HTMLInputElement>("#particleCount");
-const toggleButton = document.querySelector<HTMLButtonElement>("#toggle");
-const resetButton = document.querySelector<HTMLButtonElement>("#reset");
-const presetName = document.querySelector<HTMLSpanElement>("#presetName");
-const presetDescription = document.querySelector<HTMLSpanElement>("#presetDescription");
-
-if (
-  !canvas ||
-  !presetSelect ||
-  !densityInput ||
-  !speedInput ||
-  !particleInput ||
-  !toggleButton ||
-  !resetButton ||
-  !presetName ||
-  !presetDescription
-) {
-  throw new Error("A required control was not found.");
+function required<T>(value: T | null, name: string): T {
+  if (value === null) {
+    throw new Error(`Required control unavailable: ${name}`);
+  }
+  return value;
 }
 
-const context = canvas.getContext("2d", { alpha: false });
-
-if (!context) {
-  throw new Error("Canvas 2D rendering is not available.");
-}
+const canvas = required(document.querySelector<HTMLCanvasElement>("#fieldCanvas"), "field canvas");
+const presetSelect = required(document.querySelector<HTMLSelectElement>("#preset"), "preset");
+const densityInput = required(document.querySelector<HTMLInputElement>("#density"), "density");
+const speedInput = required(document.querySelector<HTMLInputElement>("#speed"), "speed");
+const particleInput = required(document.querySelector<HTMLInputElement>("#particleCount"), "particle count");
+const toggleButton = required(document.querySelector<HTMLButtonElement>("#toggle"), "toggle");
+const resetButton = required(document.querySelector<HTMLButtonElement>("#reset"), "reset");
+const presetName = required(document.querySelector<HTMLSpanElement>("#presetName"), "preset name");
+const presetDescription = required(document.querySelector<HTMLSpanElement>("#presetDescription"), "preset description");
+const context = required(canvas.getContext("2d", { alpha: false }), "canvas 2D context");
 
 for (const [index, preset] of presets.entries()) {
   const option = document.createElement("option");
